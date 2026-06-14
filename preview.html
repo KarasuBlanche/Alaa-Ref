@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menstruationszyklus</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #fffaf0, #f7fbff);
+      color: #222;
+      margin: 30px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .wordbank {
+      background: #fff3c9;
+      border: 2px solid #e6c86e;
+      border-radius: 22px;
+      padding: 20px 24px;
+      margin-bottom: 30px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      animation: softPulse 4s ease-in-out infinite;
+    }
+
+    .wordbank h2 {
+      margin-top: 0;
+      font-size: 24px;
+    }
+
+    .words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .word {
+      background: rgba(255,255,255,0.75);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-weight: bold;
+    }
+
+    .hint {
+      margin-top: 15px;
+      padding: 12px 14px;
+      background: rgba(255,255,255,0.68);
+      border-radius: 14px;
+      font-size: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .hint i {
+      color: #d49c00;
+      margin-top: 3px;
+    }
+
+    .phase {
+      margin-bottom: 26px;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.08);
+      animation: floatPhase 6s ease-in-out infinite;
+    }
+
+    .phase-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .phase-title i {
+      font-size: 24px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(255,255,255,0.72);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 17px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateX(6px) scale(1.01);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    }
+
+    .number {
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .starter {
+      flex: 1;
+      padding-top: 2px;
+    }
+
+    .menstruation {
+      background: #f8d7da;
+      border: 2px solid #e8a3aa;
+    }
+
+    .aufbau {
+      background: #d9f2e6;
+      border: 2px solid #9fd7bb;
+    }
+
+    .eisprung {
+      background: #dbeafe;
+      border: 2px solid #9ec5fe;
+    }
+
+    .neubeginn {
+      background: #ffe5d0;
+      border: 2px solid #f2b98b;
+    }
+
+    @keyframes floatPhase {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-3px);
+      }
+    }
+
+    @keyframes softPulse {
+      0%, 100% {
+        box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      }
+      50% {
+        box-shadow: 0 10px 24px rgba(0,0,0,0.14);
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        margin: 15px;
+      }
+
+      .wordbank,
+      .phase {
+        padding: 16px;
+      }
+
+      .phase-title {
+        font-size: 19px;
+      }
+
+      .card {
+        font-size: 16px;
+      }
+
+      .number {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .wordbank,
+      .phase {
+        animation: none;
+        box-shadow: none;
+      }
+
+      .card:hover {
+        transform: none;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <section class="wordbank">
+      <h2><i class="fa-solid fa-book-open"></i> Wortbank</h2>
+
+      <div class="words">
+        <span class="word">Eizelle</span>
+        <span class="word">Eierstock</span>
+        <span class="word">Eileiter</span>
+        <span class="word">Gebärmutter</span>
+        <span class="word">Gebärmutterschleimhaut</span>
+        <span class="word">Eisprung</span>
+        <span class="word">Menstruation</span>
+      </div>
+
+      <div class="hint">
+        <i class="fa-solid fa-lightbulb"></i>
+        <span>Die Wortbank und die Satzanfänge können dir helfen, den Ablauf des Menstruationszyklus in eigenen Worten zu erklären.</span>
+      </div>
+    </section>
+
+    <section class="phase menstruation">
+      <div class="phase-title">
+        <i class="fa-solid fa-droplet"></i>
+        Phase 1: Menstruation
+      </div>
+
+      <div class="cards">
+        <div class="card"><div class="number">1</div><div class="starter">Zu Beginn des Menstruationszyklus wird ...</div></div>
+        <div class="card"><div class="number">2</div><div class="starter">Die Gebärmutterschleimhaut löst sich ...</div></div>
+        <div class="card"><div class="number">3</div><div class="starter">Zusammen mit Blut und der unbefruchteten Eizelle ...</div></div>
+      </div>
+    </section>
+
+    <section class="phase aufbau">
+      <div class="phase-title">
+        <i class="fa-solid fa-layer-group"></i>
+        Phase 2: Aufbau der Gebärmutterschleimhaut
+      </div>
+
+      <div class="cards">
+        <div class="card"><div class="number">4</div><div class="starter">Nach einigen Tagen endet die Blutung und ...</div></div>
+        <div class="card"><div class="number">5</div><div class="starter">Die Gebärmutterschleimhaut wird nun ...</div></div>
+        <div class="card"><div class="number">6</div><div class="starter">Gleichzeitig reift in einem der Eierstöcke ...</div></div>
+      </div>
+    </section>
+
+    <section class="phase eisprung">
+      <div class="phase-title">
+        <i class="fa-solid fa-seedling"></i>
+        Phase 3: Eisprung
+      </div>
+
+      <div class="cards">
+        <div class="card"><div class="number">7</div><div class="starter">Ungefähr am 14. Tag des Menstruationszyklus ...</div></div>
+        <div class="card"><div class="number">8</div><div class="starter">Die reife Eizelle wird ...</div></div>
+        <div class="card"><div class="number">9</div><div class="starter">Diesen Vorgang nennt man ...</div></div>
+        <div class="card"><div class="number">10</div><div class="starter">Innerhalb von drei bis vier Tagen wird die Eizelle ...</div></div>
+      </div>
+    </section>
+
+    <section class="phase neubeginn">
+      <div class="phase-title">
+        <i class="fa-solid fa-rotate"></i>
+        Phase 4: Keine Befruchtung
+      </div>
+
+      <div class="cards">
+        <div class="card"><div class="number">11</div><div class="starter">Wird die Eizelle nicht befruchtet, ...</div></div>
+        <div class="card"><div class="number">12</div><div class="starter">Die Eizelle stirbt ...</div></div>
+        <div class="card"><div class="number">13</div><div class="starter">Die Gebärmutterschleimhaut wird anschließend ...</div></div>
+        <div class="card"><div class="number">14</div><div class="starter">Danach beginnt der Menstruationszyklus ...</div></div>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>
